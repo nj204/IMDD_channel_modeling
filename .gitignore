@@ -1,0 +1,22 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE/editor
+.idea/
+.vscode/
+
+# Experiment artifacts
+logs/
+data/
+*.pth
+DNN1_snrs.txt
+
+# OS files
+Thumbs.db
+Desktop.ini
