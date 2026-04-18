@@ -188,7 +188,7 @@ if __name__ == "__main__":
     epochs = 15
 
     # 通信系统参数
-    memory_len = 602
+    memory_len = 301
     m = 2
     same_seeds()
 
