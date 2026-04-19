@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader, Dataset
 
 @dataclass(frozen=True)
 class DataConfig:
-    data_root: str = "data/data_IMDD_OBTB"
+    data_root: str = "data/data_IMDD_OBTB_alignment"
     memory_len: int = 301
     delay: int = int((memory_len - 1) * 0.7)
     num_train: int = int(4e4)
@@ -68,11 +68,14 @@ def create_dataloaders(power: float, config: DataConfig) -> Tuple[DataLoader, Da
     if training_seq.ndim == 2:
         training_seq = training_seq[:, 0]
 
-    # training_seq = np.convolve(training_seq, np.array([1.0, 1.0], dtype=np.float32), mode="same")
+    training_seq = np.convolve(training_seq, np.array([1.0, 1.0], dtype=np.float32), mode="same")
     std = float(np.std(training_seq))
     if std == 0:
         raise ValueError("training_seq std is zero after convolution; cannot normalize.")
     training_seq = training_seq / std
+
+    # r_map = r_map*100
+    # training_seq = training_seq*100
 
     num_all = config.num_train + config.num_test
     if r_map.shape[0] < num_all + config.memory_len:

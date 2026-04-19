@@ -203,7 +203,7 @@ def main() -> None:
 
     snr_power: List[List[float]] = []
     for power in config.powers:
-        power = 0.24
+        # power = 0.16
         print(f"\n===== Power {format_power(power)} =====")
         snrs = run_single_power(power, config, device)
         snr_power.append(snrs)
